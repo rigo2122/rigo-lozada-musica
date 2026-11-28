@@ -234,6 +234,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       filter: grayscale(100%) contrast(1.08);
       transition: transform 0.6s ease, filter 0.4s ease;
       display: block;
@@ -254,25 +255,6 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-    }
-
-    .photo-fallback {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 28px;
-      text-align: center;
-      color: var(--text-muted);
-      background: repeating-linear-gradient(
-        -45deg,
-        #151515,
-        #151515 12px,
-        #1b1b1b 12px,
-        #1b1b1b 24px
-      );
     }
 
     /* Sections */
@@ -667,11 +649,11 @@
         <div class="photo-frame">
           <img
             id="foto-hero"
-            data-base="fotos/IMG_8992"
-            alt="Rigo Lozada en sesión de estudio tocando guitarra acústica"
+            src="rigo1.jpg"
+            alt="Rigo Lozada tocando guitarra acústica"
           />
           <div class="photo-caption">
-            <span>Estudio & Interpretación</span>
+            <span>Interpretación & Voz</span>
             <span>@rigolozada21</span>
           </div>
         </div>
@@ -782,11 +764,11 @@
         <div class="photo-frame story-photo">
           <img
             id="foto-trayectoria"
-            data-base="fotos/SaveClip.App_619810012_18180491932366387_4971639342037764287_n"
-            alt="Rigo Lozada en presentación artística y proyecto musical"
+            src="rigo2.png"
+            alt="Rigo Lozada en sesión de grabación con guitarra acústica y audífonos"
           />
           <div class="photo-caption">
-            <span>Presente y evolución</span>
+            <span>Sesión de Estudio</span>
             <span>Cantautor & Docente</span>
           </div>
         </div>
@@ -954,7 +936,6 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Selecciona modalidad desde los botones de las tarjetas y lleva al formulario
     function seleccionarModalidad(valor) {
       const select = document.getElementById('modalidad');
       if (select) {
@@ -970,7 +951,6 @@
       }
     }
 
-    // Arma el texto de inscripción con los campos llenados
     function construirResumenInscripcion() {
       const nombre = document.getElementById('nombre').value.trim() || 'No especificado';
       const contacto = document.getElementById('correo-alumno').value.trim() || 'No especificado';
@@ -993,7 +973,6 @@
       ].join('\n');
     }
 
-    // Envío vía correo electrónico a rigolozada31@gmail.com
     const form = document.getElementById('form-inscripcion');
     const statusEl = document.getElementById('form-status');
 
@@ -1011,7 +990,6 @@
       window.location.href = mailtoUrl;
     });
 
-    // Botón para copiar el resumen
     document.getElementById('btn-copiar').addEventListener('click', function () {
       const texto = construirResumenInscripcion();
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1024,31 +1002,6 @@
         statusEl.textContent = 'Copia este texto: ' + texto.replace(/\n/g, ' | ');
       }
     });
-
-    // Carga inteligente de imágenes en GitHub Pages
-    (function loadSmartImages() {
-      const extensions = ['.jpg', '.JPG', '.jpeg', '.JPEG', '.png', '.PNG'];
-      const images = document.querySelectorAll('img[data-base]');
-
-      images.forEach((img) => {
-        const base = img.getAttribute('data-base');
-        let index = 0;
-
-        function tryNext() {
-          if (index >= extensions.length) {
-            const fallback = document.createElement('div');
-            fallback.className = 'photo-fallback';
-            fallback.innerHTML = '<strong>Rigo Lozada</strong><span style="font-size:0.85rem;margin-top:6px;">@rigolozada21 · Música</span>';
-            img.replaceWith(fallback);
-            return;
-          }
-          img.src = base + extensions[index++];
-        }
-
-        img.onerror = tryNext;
-        tryNext();
-      });
-    })();
   </script>
 </body>
 </html>
