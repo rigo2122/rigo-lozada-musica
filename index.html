@@ -115,9 +115,9 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 13px 22px;
+      padding: 13px 20px;
       border-radius: 999px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
       transition: all 0.22s ease;
       cursor: pointer;
@@ -499,7 +499,7 @@
     .form-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       margin-top: 8px;
     }
 
@@ -620,7 +620,7 @@
           <span class="eyebrow">Clases Virtuales y Presenciales</span>
           <h1>Aprende música con <em>criterio artístico</em>, técnica y oído real.</h1>
           <p class="hero-desc">
-            Soy <strong>Rigo Lozada</strong>, cantautor, compositor y docente de música. Acompaño procesos personalizados en modalidad <strong>virtual</strong> o <strong>presencial</strong> en guitarra, piano, canto, solfeo, teoría musical y composición.
+            Soy <strong>Rigo Lozada</strong>, cantautor, compositor y músico. Acompaño procesos personalizados en modalidad <strong>virtual</strong> o <strong>presencial</strong> en guitarra, piano, canto, solfeo, teoría musical y composición.
           </p>
           <div class="hero-actions">
             <a href="#inscripcion" class="btn btn-primary">
@@ -769,15 +769,15 @@
           />
           <div class="photo-caption">
             <span>Sesión de Estudio</span>
-            <span>Cantautor & Docente</span>
+            <span>Cantautor & Músico</span>
           </div>
         </div>
 
         <div>
-          <span class="section-label">Sobre el docente</span>
-          <h2>Formación musical con enfoque claro y humano</h2>
+          <span class="section-label">Sobre mí</span>
+          <h2>Práctica musical con enfoque claro y cercano</h2>
           <p style="color: var(--text-muted); margin-top: 14px;">
-            Combino formación musical académica con experiencia como compositor e intérprete para que aprendas con claridad, disfrute y constancia.
+            Uno años de formación musical, composición e interpretación para que aprendas con claridad, disfrute y constancia desde el primer día.
           </p>
 
           <div class="story-points">
@@ -825,7 +825,7 @@
         <div class="section-head">
           <span class="section-label">Inscripción</span>
           <h2>Inscríbete a tus clases de música</h2>
-          <p>Completa tus datos y elige si prefieres modalidad <strong>Virtual</strong> o <strong>Presencial</strong> para enviar tu solicitud directamente a <strong>rigolozada31@gmail.com</strong>.</p>
+          <p>Completa tus datos y envía tu inscripción directamente por <strong>WhatsApp</strong>, <strong>Instagram</strong> o <strong>correo</strong>.</p>
         </div>
 
         <div class="enroll-grid">
@@ -883,11 +883,17 @@
             </div>
 
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary">
-                Enviar inscripción por correo
+              <button type="button" id="btn-whatsapp" class="btn btn-primary">
+                Enviar por WhatsApp
+              </button>
+              <button type="button" id="btn-instagram" class="btn btn-outline">
+                Enviar por Instagram
+              </button>
+              <button type="submit" class="btn btn-outline">
+                Enviar por correo
               </button>
               <button type="button" id="btn-copiar" class="btn btn-outline">
-                Copiar resumen de inscripción
+                Copiar resumen
               </button>
             </div>
 
@@ -898,17 +904,12 @@
             <div>
               <span class="section-label">Canales Directos</span>
               <h3>Contacto con Rigo Lozada</h3>
-              <p style="color: var(--text-muted); font-size: 0.92rem;">También puedes escribirme directamente por correo, YouTube o Instagram.</p>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">Escríbeme por WhatsApp, Instagram, YouTube o correo electrónico.</p>
             </div>
 
             <div class="contact-item">
-              <span>Correo electrónico</span>
-              <a href="mailto:rigolozada31@gmail.com">rigolozada31@gmail.com</a>
-            </div>
-
-            <div class="contact-item">
-              <span>Canal de YouTube</span>
-              <a href="https://www.youtube.com/@rigolozada21" target="_blank" rel="noopener">youtube.com/@rigolozada21</a>
+              <span>WhatsApp</span>
+              <a id="enlace-whatsapp-directo" href="https://wa.me/573003349424" target="_blank" rel="noopener">+57 300 334 9424</a>
             </div>
 
             <div class="contact-item">
@@ -917,8 +918,13 @@
             </div>
 
             <div class="contact-item">
-              <span>Modalidades</span>
-              <p style="color: var(--text-muted);">Clases virtuales en vivo y clases presenciales.</p>
+              <span>Canal de YouTube</span>
+              <a href="https://www.youtube.com/@rigolozada21" target="_blank" rel="noopener">youtube.com/@rigolozada21</a>
+            </div>
+
+            <div class="contact-item">
+              <span>Correo electrónico</span>
+              <a href="mailto:rigolozada31@gmail.com">rigolozada31@gmail.com</a>
             </div>
           </aside>
         </div>
@@ -934,7 +940,15 @@
   </footer>
 
   <script>
+    const WHATSAPP_NUMERO = '573003349424';
+    const INSTAGRAM_USUARIO = 'rigolozada21';
+
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    const linkWhatsappDirecto = document.getElementById('enlace-whatsapp-directo');
+    if (linkWhatsappDirecto) {
+      linkWhatsappDirecto.href = 'https://wa.me/' + WHATSAPP_NUMERO;
+    }
 
     function seleccionarModalidad(valor) {
       const select = document.getElementById('modalidad');
@@ -949,6 +963,16 @@
       if (nombreInput) {
         setTimeout(() => nombreInput.focus(), 350);
       }
+    }
+
+    function validarBasico() {
+      const nombre = document.getElementById('nombre').value.trim();
+      const contacto = document.getElementById('correo-alumno').value.trim();
+      if (!nombre || !contacto) {
+        document.getElementById('form-status').textContent = 'Por favor completa al menos tu nombre y tu correo o contacto antes de enviar.';
+        return false;
+      }
+      return true;
     }
 
     function construirResumenInscripcion() {
@@ -973,11 +997,41 @@
       ].join('\n');
     }
 
+    function copiarTexto(texto) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(texto).then(() => true).catch(() => false);
+      }
+      return Promise.resolve(false);
+    }
+
     const form = document.getElementById('form-inscripcion');
     const statusEl = document.getElementById('form-status');
 
+    document.getElementById('btn-whatsapp').addEventListener('click', function () {
+      if (!validarBasico()) return;
+      const texto = construirResumenInscripcion();
+      const url = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(texto);
+      statusEl.textContent = 'Abriendo WhatsApp con tu inscripción lista para enviar...';
+      window.open(url, '_blank', 'noopener');
+    });
+
+    document.getElementById('btn-instagram').addEventListener('click', function () {
+      if (!validarBasico()) return;
+      const texto = construirResumenInscripcion();
+      const igUrl = 'https://ig.me/m/' + INSTAGRAM_USUARIO;
+      copiarTexto(texto).then((copiado) => {
+        if (copiado) {
+          statusEl.textContent = 'Resumen copiado al portapapeles. Se abrió tu chat de Instagram (@' + INSTAGRAM_USUARIO + '): solo pega (Ctrl+V) y envía.';
+        } else {
+          statusEl.textContent = 'Se abrió tu chat de Instagram (@' + INSTAGRAM_USUARIO + '). Copia el resumen y pégalo en el mensaje.';
+        }
+        window.open(igUrl, '_blank', 'noopener');
+      });
+    });
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (!validarBasico()) return;
       const nombre = document.getElementById('nombre').value.trim();
       const modalidad = document.getElementById('modalidad').value;
       const disciplina = document.getElementById('disciplina').value;
@@ -992,15 +1046,13 @@
 
     document.getElementById('btn-copiar').addEventListener('click', function () {
       const texto = construirResumenInscripcion();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(texto).then(() => {
-          statusEl.textContent = 'Resumen de inscripción copiado. Puedes pegarlo en tu correo o mensaje para rigolozada31@gmail.com.';
-        }).catch(() => {
+      copiarTexto(texto).then((copiado) => {
+        if (copiado) {
+          statusEl.textContent = 'Resumen de inscripción copiado al portapapeles.';
+        } else {
           statusEl.textContent = 'Copia este texto: ' + texto.replace(/\n/g, ' | ');
-        });
-      } else {
-        statusEl.textContent = 'Copia este texto: ' + texto.replace(/\n/g, ' | ');
-      }
+        }
+      });
     });
   </script>
 </body>
