@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rigo Lozada (@rigolozada21) · Clases de Música</title>
+  <style>
+    :root {
+      --bg: #0f0f11;
+      --surface: #17171a;
+      --surface-2: #1f1f24;
+      --text: #f3f3f5;
+      --muted: #a6a6b0;
+      --border: #2c2c34;
+      --accent: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 15, 17, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 4.2rem 0 3.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      line-height: 1.12;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      max-width: 18ch;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 58ch;
+      font-size: 1.02rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.72rem 1.25rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--text);
+      background: #27272e;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #dcdce0;
+      border-color: #dcdce0;
+    }
+
+    section {
+      padding: 3.4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.6rem;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 700;
+    }
+
+    .section-note {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #121215;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: grayscale(100%) contrast(1.06);
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.02);
+    }
+
+    .photo-body {
+      padding: 1rem 1.15rem 1.2rem;
+    }
+
+    .photo-tag {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .photo-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .photo-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .course-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .course-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 52ch;
+      margin-top: 0.35rem;
+    }
+
+    footer {
+      padding: 2rem 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 50;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 680px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      filter: grayscale(100%) contrast(1.06);
+      background: #0b0b0d;
+      display: block;
+    }
+
+    .lightbox-bar {
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .lightbox-caption {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .close-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.4rem 0.75rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#inicio" class="brand">RIGO LOZADA · @rigolozada21</a>
+      <nav>
+        <a href="#trayectoria">Trayectoria</a>
+        <a href="#clases">Clases</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container">
+        <div class="eyebrow">Música · Formación · Interpretación</div>
+        <h1>Clases de música con enfoque práctico y cercano.</h1>
+        <p>
+          Soy Rigo Lozada (@rigolozada21). Acompaño a estudiantes de distintos niveles en guitarra,
+          piano, técnica vocal y teoría musical, combinando práctica instrumental, oído y repertorio real.
+        </p>
+        <div class="btn-row">
+          <a href="#clases" class="btn btn-primary">Ver clases</a>
+          <a href="#trayectoria" class="btn">Ver trayectoria</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="trayectoria">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Presente y evolución</h2>
+            <p class="section-note">Dos etapas de trabajo musical en blanco y negro.</p>
+          </div>
+          <button id="toggle-fotos" type="button" class="btn">Ocultar fotos</button>
+        </div>
+
+        <div id="galeria-fotos" class="gallery-grid">
+          <article class="photo-card">
+            <div
+              class="photo-frame"
+              data-src="fotos/IMG_8992.jpg"
+              data-caption="Sesión actual en estudio tocando guitarra acústica con auriculares."
+            >
+              <img
+                src="fotos/IMG_8992.jpg"
+                alt="Sesión actual en estudio tocando guitarra acústica con auriculares"
+                loading="lazy"
+              />
+            </div>
+            <div class="photo-body">
+              <div class="photo-tag">Etapa actual · Estudio</div>
+              <div class="photo-title">Grabación y práctica en estudio</div>
+              <p class="photo-desc">
+                Trabajo reciente con guitarra acústica y monitoreo en estudio, centrado en precisión,
+                dinámica y arreglo.
+              </p>
+            </div>
+          </article>
+
+          <article class="photo-card">
+            <div
+              class="photo-frame"
+              data-src="fotos/SaveClip.App_619810012_18180491932366387_4971639342037764287_n.jpg"
+              data-caption="Etapa musical anterior cantando y tocando guitarra acústica frente a un muro de ladrillo."
+            >
+              <img
+                src="fotos/SaveClip.App_619810012_18180491932366387_4971639342037764287_n.jpg"
+                alt="Etapa musical anterior cantando y tocando guitarra acústica frente a un muro de ladrillo"
+                loading="lazy"
+              />
+            </div>
+            <div class="photo-body">
+              <div class="photo-tag">Etapa anterior · Recorrido</div>
+              <div class="photo-title">Primeros pasos y canción en vivo</div>
+              <p class="photo-desc">
+                Una toma anterior con guitarra acústica e interpretación vocal, reflejo del proceso
+                continuo de aprendizaje y escenario.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="clases">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Clases de música</h2>
+            <p class="section-note">Programas adaptados a tus metas y ritmo.</p>
+          </div>
+        </div>
+
+        <div class="courses-grid">
+          <article class="course-card">
+            <h3>Guitarra</h3>
+            <p>Acompañamiento, acordes, rasgueos, fingerpicking, técnica de manos y canciones completas.</p>
+          </article>
+
+          <article class="course-card">
+            <h3>Piano</h3>
+            <p>Coordinación, lectura básica, armonía aplicada, acompañamiento y repertorio progresivo.</p>
+          </article>
+
+          <article class="course-card">
+            <h3>Canto / Vocals</h3>
+            <p>Respiración, afinación, proyección, control vocal e interpretación expresiva.</p>
+          </article>
+
+          <article class="course-card">
+            <h3>Teoría musical</h3>
+            <p>Intervalos, escalas, acordes, ritmo y comprensión práctica para aplicar en tu instrumento.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2>¿Quieres empezar tus clases?</h2>
+            <p>
+              Escríbeme por Instagram en <strong>@rigolozada21</strong> para consultar disponibilidad,
+              modalidad y objetivos musicales.
+            </p>
+          </div>
+          <a
+            href="https://www.instagram.com/rigolozada21/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            Ir a @rigolozada21
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; width:100%; gap:1rem; flex-wrap:wrap;">
+      <span>© <span id="year"></span> Rigo Lozada (@rigolozada21)</span>
+      <span>Diseño en escala de grises · Listo para Netlify Drop</span>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de fotografía">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lightbox-caption" class="lightbox-caption"></span>
+        <button id="close-lightbox" type="button" class="close-btn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const toggleBtn = document.getElementById("toggle-fotos");
+    const galeria = document.getElementById("galeria-fotos");
+
+    toggleBtn.addEventListener("click", () => {
+      const hidden = galeria.classList.toggle("is-hidden");
+      toggleBtn.textContent = hidden ? "Mostrar fotos" : "Ocultar fotos";
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const closeLightbox = document.getElementById("close-lightbox");
+
+    document.querySelectorAll(".photo-frame").forEach((frame) => {
+      frame.addEventListener("click", () => {
+        const src = frame.getAttribute("data-src");
+        const caption = frame.getAttribute("data-caption") || "";
+        lightboxImg.src = src;
+        lightboxImg.alt = caption;
+        lightboxCaption.textContent = caption;
+        lightbox.classList.add("open");
+      });
+    });
+
+    function hideLightbox() {
+      lightbox.classList.remove("open");
+      lightboxImg.src = "";
+    }
+
+    closeLightbox.addEventListener("click", hideLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) hideLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightbox.classList.contains("open")) {
+        hideLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
