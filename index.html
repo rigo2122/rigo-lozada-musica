@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rigo Lozada | Cantautor, Música en Vivo y Clases</title>
-  <meta name="description" content="Contrata música en vivo para misas, misas de difuntos, matrimonios, 15 años, grupos de oración y retiros, o inscríbete a clases de música de nivel básico con Rigo Lozada (@rigolozada21)." />
+  <meta name="description" content="Escucha adelantos de No te detengas, Cordero Vencedor y Amada, contrata canto en vivo para misas, misas de difuntos, matrimonios, 15 años, grupos de oración y retiros, o inscríbete a clases de música de nivel básico con Rigo Lozada (@rigolozada21)." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -374,6 +374,38 @@
       text-decoration: underline;
     }
 
+    /* Reproductor de Música */
+    .track-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 20px rgba(58, 38, 20, 0.04);
+    }
+
+    .track-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .track-meta {
+      font-size: 0.84rem;
+      color: var(--text-dim);
+    }
+
+    audio {
+      width: 100%;
+      height: 40px;
+      margin-top: 4px;
+    }
+
     /* Modalidades */
     .modes-grid {
       display: grid;
@@ -487,18 +519,19 @@
       background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
       border-radius: 20px;
-      padding: 40px;
+      padding: 36px;
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
       gap: 28px;
       align-items: center;
       box-shadow: 0 12px 28px rgba(58, 38, 20, 0.06);
+      margin-top: 28px;
     }
 
-    .yt-box h2 {
-      font-size: clamp(1.9rem, 3.3vw, 2.7rem);
+    .yt-box h3 {
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
       line-height: 1.12;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .yt-box p {
@@ -688,9 +721,9 @@
         <span class="brand-sub">Cantautor · Música en Vivo y Clases</span>
       </a>
       <nav class="nav-links">
+        <a href="#musica">Música</a>
         <a href="#servicios">Servicios</a>
         <a href="#disciplinas">Clases</a>
-        <a href="#trayectoria">Trayectoria</a>
         <a href="#inscripcion">Contratar</a>
       </nav>
       <a href="#inscripcion" class="btn btn-primary">Contratar o inscribirme</a>
@@ -705,17 +738,17 @@
           <span class="eyebrow">Cantautor · Música en Vivo y Clases</span>
           <h1>Música en vivo y formación con <em>calidez</em> y experiencia real.</h1>
           <p class="hero-inspiration">
-            Acompaño misas, misas de difuntos, matrimonios, 15 años, grupos de oración y retiros con voz, guitarra y sensibilidad, y guío clases de nivel básico para quienes quieren aprender desde cero o afianzar su ritmo.
+            Escucha adelantos de mis mejores producciones aquí mismo, cotiza música en vivo para misas, misas de difuntos, matrimonios, 15 años, grupos de oración y retiros, o inscríbete a clases de nivel básico desde cero o con nociones previas.
           </p>
           <p class="hero-desc">
-            Soy <strong>Rigo Lozada</strong>, cantautor católico, ministro de canto litúrgico de la Arquidiócesis de Medellín, compositor y músico, con <strong>16 años</strong> tocando guitarra, cantando y creando canciones (desde los 20 años). Cuento con cinco producciones publicadas en YouTube —con muchas más en camino—, formación en la UNET (tres años), la Escuela de Música Miguel Ángel Espinel (un año), clases personalizadas y guitarra en Datemúsica, y tres años dando clases particulares.
+            Soy <strong>Rigo Lozada</strong>, cantautor católico, ministro de canto litúrgico de la Arquidiócesis de Medellín, compositor y músico, con <strong>16 años</strong> tocando guitarra, cantando y creando canciones (desde los 20 años). Cuento con cinco producciones en mi canal de YouTube —con muchas más en camino—, formación en la UNET (tres años), la Escuela de Música Miguel Ángel Espinel (un año), clases personalizadas y guitarra en Datemúsica, y tres años dando clases particulares.
           </p>
           <div class="hero-actions">
-            <a href="#inscripcion" class="btn btn-primary">
-              Cotizar fecha o inscribirme
+            <a href="#musica" class="btn btn-primary">
+              Escuchar adelantos
             </a>
-            <a href="https://www.youtube.com/@rigolozada21" target="_blank" rel="noopener" class="btn btn-outline">
-              Escuchar en YouTube
+            <a href="#inscripcion" class="btn btn-outline">
+              Cotizar fecha o inscribirme
             </a>
           </div>
           <div class="hero-meta">
@@ -743,6 +776,80 @@
           <div class="photo-caption">
             <span>Interpretación & Voz</span>
             <span>@rigolozada21</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Mejores Producciones -->
+    <section id="musica">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Adelantos en la Página</span>
+          <h2>Mis 3 mejores producciones</h2>
+          <p>Escucha aquí un adelanto o coro de mis tres temas más representativos, y pasa a YouTube para oír la canción completa o ver el video.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="track-card">
+            <div>
+              <span class="card-num">01 · ADELANTO</span>
+              <div class="track-title">No te detengas</div>
+              <div class="track-meta">Rigo Lozada · Producción original</div>
+            </div>
+            <audio controls preload="metadata">
+              <source src="No%20te%20detengas1.mp3" type="audio/mpeg" />
+              Tu navegador no soporta la reproducción de audio.
+            </audio>
+            <a href="https://www.youtube.com/@rigolozada21" target="_blank" rel="noopener" class="card-link">
+              Escuchar completa en YouTube →
+            </a>
+          </article>
+
+          <article class="track-card">
+            <div>
+              <span class="card-num">02 · ADELANTO</span>
+              <div class="track-title">Cordero Vencedor</div>
+              <div class="track-meta">Rigo Lozada · Producción original</div>
+            </div>
+            <audio controls preload="metadata">
+              <source src="Cordero%20Vencedor2.mp3" type="audio/mpeg" />
+              Tu navegador no soporta la reproducción de audio.
+            </audio>
+            <a href="https://www.youtube.com/@rigolozada21" target="_blank" rel="noopener" class="card-link">
+              Escuchar completa en YouTube →
+            </a>
+          </article>
+
+          <article class="track-card">
+            <div>
+              <span class="card-num">03 · ADELANTO</span>
+              <div class="track-title">Amada</div>
+              <div class="track-meta">Rigo Lozada · Producción original</div>
+            </div>
+            <audio controls preload="metadata">
+              <source src="Amada3.mp3" type="audio/mpeg" />
+              Tu navegador no soporta la reproducción de audio.
+            </audio>
+            <a href="https://www.youtube.com/@rigolozada21" target="_blank" rel="noopener" class="card-link">
+              Escuchar completa en YouTube →
+            </a>
+          </article>
+        </div>
+
+        <div class="yt-box">
+          <div>
+            <span class="section-label">Canal Oficial · YouTube</span>
+            <h3>Cinco producciones y más lanzamientos en @rigolozada21</h3>
+            <p>Visita mi canal oficial de YouTube para escuchar todas las producciones, ver los videos y seguir los próximos estrenos.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <a href="https://www.youtube.com/@rigolozada21" target="_blank" rel="noopener" class="btn btn-primary">
+              Ir al canal de YouTube
+            </a>
+            <a href="#inscripcion" class="btn btn-outline">
+              Consultar disponibilidad
+            </a>
           </div>
         </div>
       </div>
@@ -830,7 +937,7 @@
           <div class="story-points">
             <div class="point">
               <strong>Composición y producciones en YouTube</strong>
-              <span>Cinco producciones publicadas en @rigolozada21 —con muchas más en camino— y composiciones propias con identidad.</span>
+              <span>Cinco producciones en @rigolozada21 —con muchas más en camino— y composiciones propias con identidad.</span>
             </div>
             <div class="point">
               <strong>Canto con criterio y sensibilidad</strong>
@@ -840,27 +947,6 @@
               <strong>Clases de nivel básico</strong>
               <span>Acompañamiento paso a paso desde cero o con nociones de ritmo y oído para construir bases firmes.</span>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Canal de YouTube -->
-    <section id="youtube">
-      <div class="container">
-        <div class="yt-box">
-          <div>
-            <span class="section-label">Canal Oficial · YouTube</span>
-            <h2>Escucha mis canciones y producciones</h2>
-            <p>Visita mi canal oficial <strong>@rigolozada21</strong> para conocer mi estilo, voz e interpretaciones en YouTube y ver los próximos lanzamientos.</p>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 12px;">
-            <a href="https://www.youtube.com/@rigolozada21" target="_blank" rel="noopener" class="btn btn-primary">
-              Abrir canal de YouTube
-            </a>
-            <a href="#inscripcion" class="btn btn-outline">
-              Consultar disponibilidad
-            </a>
           </div>
         </div>
       </div>
