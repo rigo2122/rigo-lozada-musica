@@ -793,7 +793,7 @@
         <div class="grid-3">
           <article class="track-card">
             <div>
-              <span class="card-num">01 · SOLO CORO</span>
+              <span class="card-num">01 · CORO (2:13 - 2:33)</span>
               <div class="track-title">No te detengas</div>
               <div class="track-meta">Coro original · Rigo Lozada</div>
             </div>
@@ -808,7 +808,7 @@
 
           <article class="track-card">
             <div>
-              <span class="card-num">02 · SOLO CORO</span>
+              <span class="card-num">02 · CORO (3:07 - 3:22)</span>
               <div class="track-title">Cordero Vencedor</div>
               <div class="track-meta">Coro original · Rigo Lozada</div>
             </div>
@@ -823,7 +823,7 @@
 
           <article class="track-card">
             <div>
-              <span class="card-num">03 · SOLO CORO</span>
+              <span class="card-num">03 · CORO (0:33 - 0:55)</span>
               <div class="track-title">Amada</div>
               <div class="track-meta">Coro original · Rigo Lozada</div>
             </div>
@@ -1119,218 +1119,4 @@
                   <option value="Composición">Composición</option>
                 </select>
               </div>
-              <div class="form-group">
-                <label for="disponibilidad">Fecha, horario o ubicación</label>
-                <input type="text" id="disponibilidad" name="disponibilidad" placeholder="Ej. Sábado / Sector o ciudad / Horario" />
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="mensaje">Detalles de la celebración o de las clases</label>
-              <textarea id="mensaje" name="mensaje" placeholder="Cuéntame fecha, lugar o tipo de ceremonia, o qué te gustaría aprender si es para clases..."></textarea>
-            </div>
-
-            <div class="form-actions">
-              <button type="button" id="btn-whatsapp" class="btn btn-primary">
-                Enviar por WhatsApp
-              </button>
-              <button type="button" id="btn-copiar" class="btn btn-outline">
-                Copiar resumen
-              </button>
-            </div>
-
-            <div class="form-status" id="form-status" aria-live="polite"></div>
-          </form>
-
-          <aside class="contact-side">
-            <div>
-              <span class="section-label">Canales Directos</span>
-              <h3>Contacto con Rigo Lozada</h3>
-              <p style="color: var(--text-muted); font-size: 0.92rem;">Escríbeme por WhatsApp o sígueme en mis canales oficiales.</p>
-            </div>
-
-            <div class="contact-item">
-              <span>WhatsApp</span>
-              <a id="enlace-whatsapp-directo" href="https://wa.me/573003349424" target="_blank" rel="noopener">+57 300 334 9424</a>
-            </div>
-
-            <div class="contact-item">
-              <span>Instagram</span>
-              <a href="https://instagram.com/rigolozada21" target="_blank" rel="noopener">@rigolozada21</a>
-            </div>
-
-            <div class="contact-item">
-              <span>Canal de YouTube</span>
-              <a href="https://www.youtube.com/@rigolozada21" target="_blank" rel="noopener">youtube.com/@rigolozada21</a>
-            </div>
-
-            <div class="contact-item">
-              <span>Correo electrónico</span>
-              <a href="mailto:rigolozada31@gmail.com">rigolozada31@gmail.com</a>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <span>© <span id="year"></span> Rigo Lozada · Cantautor, Música en Vivo y Clases · rigolozada31@gmail.com</span>
-      <span>@rigolozada21</span>
-    </div>
-  </footer>
-
-  <script>
-    const WHATSAPP_NUMERO = '573003349424';
-
-    // Configura los segundos exactos de inicio y fin del coro para cada audio
-    // Ejemplo: si el coro empieza en 0:45 y termina en 1:15 -> inicio: 45, fin: 75
-    const TRAMOS_CORO = {
-      'audio-coro-1': { inicio: 0, fin: 35 },
-      'audio-coro-2': { inicio: 0, fin: 35 },
-      'audio-coro-3': { inicio: 0, fin: 35 }
-    };
-
-    Object.entries(TRAMOS_CORO).forEach(([id, rango]) => {
-      const audio = document.getElementById(id);
-      if (!audio) return;
-
-      audio.addEventListener('play', () => {
-        Object.keys(TRAMOS_CORO).forEach((otroId) => {
-          if (otroId !== id) {
-            const otroAudio = document.getElementById(otroId);
-            if (otroAudio && !otroAudio.paused) otroAudio.pause();
-          }
-        });
-
-        if (audio.currentTime < rango.inicio || audio.currentTime >= rango.fin) {
-          audio.currentTime = rango.inicio;
-        }
-      });
-
-      audio.addEventListener('seeking', () => {
-        if (audio.currentTime < rango.inicio) {
-          audio.currentTime = rango.inicio;
-        } else if (audio.currentTime > rango.fin) {
-          audio.currentTime = rango.fin;
-        }
-      });
-
-      audio.addEventListener('timeupdate', () => {
-        if (audio.currentTime >= rango.fin) {
-          audio.pause();
-          audio.currentTime = rango.inicio;
-        }
-      });
-    });
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    const linkWhatsappDirecto = document.getElementById('enlace-whatsapp-directo');
-    if (linkWhatsappDirecto) {
-      linkWhatsappDirecto.href = 'https://wa.me/' + WHATSAPP_NUMERO;
-    }
-
-    function irAFormularioConFoco() {
-      const seccion = document.getElementById('inscripcion');
-      if (seccion) {
-        seccion.scrollIntoView({ behavior: 'smooth' });
-      }
-      const nombreInput = document.getElementById('nombre');
-      if (nombreInput) {
-        setTimeout(() => nombreInput.focus(), 350);
-      }
-    }
-
-    function seleccionarServicio(valorServicio) {
-      const selectServicio = document.getElementById('servicio');
-      const selectModalidad = document.getElementById('modalidad');
-      const selectDisciplina = document.getElementById('disciplina');
-      if (selectServicio) selectServicio.value = valorServicio;
-      if (selectModalidad) selectModalidad.value = 'En vivo / Evento';
-      if (selectDisciplina) selectDisciplina.value = 'No aplica (evento/canto)';
-      irAFormularioConFoco();
-    }
-
-    function seleccionarModalidad(valorModalidad) {
-      const selectServicio = document.getElementById('servicio');
-      const selectModalidad = document.getElementById('modalidad');
-      const selectDisciplina = document.getElementById('disciplina');
-      if (selectServicio) selectServicio.value = 'Clases de música';
-      if (selectModalidad) selectModalidad.value = valorModalidad;
-      if (selectDisciplina && selectDisciplina.value === 'No aplica (evento/canto)') {
-        selectDisciplina.value = 'Guitarra';
-      }
-      irAFormularioConFoco();
-    }
-
-    function validarBasico() {
-      const nombre = document.getElementById('nombre').value.trim();
-      const contacto = document.getElementById('correo-alumno').value.trim();
-      if (!nombre || !contacto) {
-        document.getElementById('form-status').textContent = 'Por favor completa al menos tu nombre y tu número de WhatsApp antes de enviar.';
-        return false;
-      }
-      return true;
-    }
-
-    function construirResumenInscripcion() {
-      const nombre = document.getElementById('nombre').value.trim() || 'No especificado';
-      const contacto = document.getElementById('correo-alumno').value.trim() || 'No especificado';
-      const servicio = document.getElementById('servicio').value;
-      const modalidad = document.getElementById('modalidad').value;
-      const disciplina = document.getElementById('disciplina').value;
-      const disponibilidad = document.getElementById('disponibilidad').value.trim() || 'No especificada';
-      const mensaje = document.getElementById('mensaje').value.trim() || 'Sin comentarios adicionales';
-
-      return [
-        'Hola Rigo, quiero consultar / contratar contigo:',
-        '',
-        '• Nombre: ' + nombre,
-        '• WhatsApp / Contacto: ' + contacto,
-        '• Servicio / Motivo: ' + servicio,
-        '• Modalidad / Tipo: ' + modalidad,
-        '• Área / Instrumento: ' + disciplina,
-        '• Fecha / Horario / Ubicación: ' + disponibilidad,
-        '• Mensaje: ' + mensaje
-      ].join('\n');
-    }
-
-    function copiarTexto(texto) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        return navigator.clipboard.writeText(texto).then(() => true).catch(() => false);
-      }
-      return Promise.resolve(false);
-    }
-
-    const form = document.getElementById('form-inscripcion');
-    const statusEl = document.getElementById('form-status');
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!validarBasico()) return;
-      document.getElementById('btn-whatsapp').click();
-    });
-
-    document.getElementById('btn-whatsapp').addEventListener('click', function () {
-      if (!validarBasico()) return;
-      const texto = construirResumenInscripcion();
-      const url = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(texto);
-      statusEl.textContent = 'Abriendo WhatsApp con tu solicitud lista para enviar...';
-      window.open(url, '_blank', 'noopener');
-    });
-
-    document.getElementById('btn-copiar').addEventListener('click', function () {
-      const texto = construirResumenInscripcion();
-      copiarTexto(texto).then((copiado) => {
-        if (copiado) {
-          statusEl.textContent = 'Resumen copiado al portapapeles.';
-        } else {
-          statusEl.textContent = 'Copia este texto: ' + texto.replace(/\n/g, ' | ');
-        }
-      });
-    });
-  </script>
-</body>
-</html>
+              <div class="form
