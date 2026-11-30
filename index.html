@@ -276,7 +276,7 @@
 
     /* Sections */
     section {
-      padding: 76px 0;
+      padding: 68px 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -407,18 +407,24 @@
     .story-grid {
       display: grid;
       grid-template-columns: 0.95fr 1.05fr;
-      gap: 40px;
+      gap: 32px;
       align-items: start;
     }
 
     .story-photo {
-      aspect-ratio: 4 / 3;
-      max-height: 420px;
+      aspect-ratio: 1 / 1;
+      max-height: 360px;
       width: 100%;
     }
 
     .story-photo img {
-      object-position: center 20%;
+      object-position: 18% 20%;
+      transform: scale(1.32);
+      transform-origin: 18% 20%;
+    }
+
+    .story-photo:hover img {
+      transform: scale(1.36);
     }
 
     .story-points {
@@ -615,7 +621,7 @@
       }
 
       .story-photo {
-        max-height: 320px;
+        max-height: 300px;
       }
 
       .grid-3 {
