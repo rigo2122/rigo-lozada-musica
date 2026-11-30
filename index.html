@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rigo Lozada | Cantautor, Compositor y Música</title>
-  <meta name="description" content="Música original, producciones en YouTube y clases de guitarra, piano, canto, solfeo, teoría musical y composición de nivel básico con Rigo Lozada (@rigolozada21)." />
+  <meta name="description" content="Cantautor católico y músico: música en YouTube, canto en misas, difuntos, matrimonios, 15 años, grupos de oración y retiros, y clases de música de nivel básico con Rigo Lozada (@rigolozada21)." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -104,7 +104,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
       font-size: 0.9rem;
       color: var(--text-muted);
     }
@@ -310,10 +310,16 @@
       font-size: 1rem;
     }
 
-    /* Disciplinas Grid */
+    /* Grids */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 20px;
     }
 
@@ -323,6 +329,10 @@
       border-radius: var(--radius);
       padding: 28px;
       transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
     }
 
     .card:hover {
@@ -335,7 +345,7 @@
       font-size: 0.78rem;
       letter-spacing: 0.16em;
       color: var(--accent);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: block;
       font-weight: 600;
     }
@@ -349,6 +359,19 @@
     .card p {
       color: var(--text-muted);
       font-size: 0.93rem;
+    }
+
+    .card-link {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--accent-hover);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
     }
 
     /* Modalidades */
@@ -483,7 +506,7 @@
       max-width: 54ch;
     }
 
-    /* Inscripción */
+    /* Inscripción y Contacto */
     .enroll-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -616,6 +639,12 @@
       gap: 16px;
     }
 
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
     @media (max-width: 920px) {
       .hero-grid,
       .story-grid,
@@ -631,14 +660,11 @@
       .grid-3 {
         grid-template-columns: repeat(2, 1fr);
       }
-
-      .nav-links {
-        display: none;
-      }
     }
 
     @media (max-width: 620px) {
       .grid-3,
+      .grid-2,
       .modes-grid,
       .hero-meta,
       .form-row {
@@ -663,7 +689,7 @@
       </a>
       <nav class="nav-links">
         <a href="#trayectoria">Trayectoria</a>
-        <a href="#youtube">YouTube</a>
+        <a href="#presentaciones">Presentaciones</a>
         <a href="#disciplinas">Clases</a>
         <a href="#inscripcion">Contacto</a>
       </nav>
@@ -676,20 +702,20 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Cantautor · Compositor · Música</span>
+          <span class="eyebrow">Cantautor · Compositor · Música en Vivo y Clases</span>
           <h1>Canciones, guitarra y voz con <em>alma</em> y criterio real.</h1>
           <p class="hero-inspiration">
-            Si amas la música, quieres cantar, tocar un instrumento o dar forma a tus propias canciones, aquí tienes un espacio cercano para crear, escuchar y aprender paso a paso a tu ritmo.
+            Si buscas música para momentos especiales, quieres escuchar o compartir canciones, o deseas aprender a tocar, cantar o componer desde cero o con nociones previas, aquí tienes un espacio cercano y claro.
           </p>
           <p class="hero-desc">
-            Soy <strong>Rigo Lozada</strong>, cantautor católico, ministro de canto litúrgico de la Arquidiócesis de Medellín, compositor y músico, con <strong>16 años</strong> tocando guitarra, cantando y creando canciones (desde los 20 años). Cuento con cinco producciones publicadas en YouTube —con muchas más en camino—, formación en la UNET (tres años), la Escuela de Música Miguel Ángel Espinel (un año), clases personalizadas y guitarra en Datemúsica, además de tres años dando clases particulares de <strong>nivel básico</strong> (virtuales y presenciales) en guitarra, piano, canto, solfeo, teoría musical y composición.
+            Soy <strong>Rigo Lozada</strong>, cantautor católico, ministro de canto litúrgico de la Arquidiócesis de Medellín, compositor y músico, con <strong>16 años</strong> tocando guitarra, cantando y creando canciones (desde los 20 años). Cuento con cinco producciones publicadas en YouTube —con muchas más en camino—, canto en misas, celebraciones y encuentros, y ofrezco clases particulares de <strong>nivel básico</strong> (virtuales y presenciales) en guitarra, piano, canto, solfeo, teoría musical y composición.
           </p>
           <div class="hero-actions">
-            <a href="https://www.youtube.com/@rigolozada21" target="_blank" rel="noopener" class="btn btn-primary">
-              Escuchar en YouTube
+            <a href="#inscripcion" class="btn btn-primary">
+              Consultar o reservar por WhatsApp
             </a>
-            <a href="#inscripcion" class="btn btn-outline">
-              Consultar o inscribirme
+            <a href="https://www.youtube.com/@rigolozada21" target="_blank" rel="noopener" class="btn btn-outline">
+              Escuchar en YouTube
             </a>
           </div>
           <div class="hero-meta">
@@ -698,12 +724,12 @@
               <span>Guitarra, voz y composición</span>
             </div>
             <div class="meta-item">
-              <strong>5 Producciones</strong>
-              <span>En YouTube y más en camino</span>
+              <strong>Música en Vivo</strong>
+              <span>Misas, eventos y retiros</span>
             </div>
             <div class="meta-item">
               <strong>Nivel Básico</strong>
-              <span>Virtual & Presencial</span>
+              <span>Clases virtuales y presenciales</span>
             </div>
           </div>
         </div>
@@ -741,23 +767,80 @@
           <span class="section-label">Camino y Vocación</span>
           <h2>Música viva entre la creación, el servicio y la enseñanza</h2>
           <p style="color: var(--text-muted); margin-top: 14px;">
-            Mi camino musical reúne 16 años interpretando, cantando con guitarra y componiendo canciones, mi servicio como ministro de canto litúrgico de la Arquidiócesis de Medellín, mi paso por la UNET, la Escuela Miguel Ángel Espinel, clases personalizadas y la academia Datemúsica, y tres años acompañando procesos de formación musical.
+            Mi camino musical reúne 16 años interpretando, cantando con guitarra y componiendo canciones, mi servicio como ministro de canto litúrgico de la Arquidiócesis de Medellín, mi formación en la UNET (tres años), la Escuela Miguel Ángel Espinel (un año), clases personalizadas y la academia Datemúsica, y tres años acompañando procesos de formación musical.
           </p>
 
           <div class="story-points">
             <div class="point">
               <strong>Composición y canción propia</strong>
-              <span>Escritura de letras, melodías y arreglos con sentido y cercanía, compartiendo producciones en YouTube.</span>
+              <span>Escritura de letras, melodías y arreglos con sentido y cercanía, con producciones en YouTube y más en camino.</span>
             </div>
             <div class="point">
-              <strong>Servicio y canto litúrgico</strong>
-              <span>Práctica constante de voz, acompañamiento y sensibilidad musical al servicio de la comunidad en Medellín.</span>
+              <strong>Servicio y canto en celebraciones</strong>
+              <span>Acompañamiento vocal y musical respetuoso y cercano para ceremonias, encuentros y momentos significativos.</span>
             </div>
             <div class="point">
-              <strong>Acompañamiento musical básico</strong>
-              <span>Clases particulares para quienes empiezan desde cero o ya traen algo de ritmo y quieren afianzar bases.</span>
+              <strong>Formación musical de nivel básico</strong>
+              <span>Clases personalizadas para quienes empiezan desde cero o ya tienen algo de ritmo y quieren ordenar sus bases.</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Presentaciones y Celebraciones -->
+    <section id="presentaciones">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Canto y Música en Vivo</span>
+          <h2>Acompañamiento musical para momentos especiales</h2>
+          <p>Voz y guitarra con sensibilidad y cuidado según el sentido de cada celebración o encuentro.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div>
+              <span class="card-num">LITURGIA Y FE</span>
+              <h3>Misas y Misas de Difuntos</h3>
+              <p>Canto litúrgico y acompañamiento acorde a la celebración, incluyendo misas de difuntos con un clima sereno, respetuoso y de acompañamiento cercano.</p>
+            </div>
+            <a href="#inscripcion" class="card-link" onclick="seleccionarServicio('Misa / Difuntos')">
+              Consultar disponibilidad para misa →
+            </a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-num">CELEBRACIONES FAMILIARES</span>
+              <h3>Matrimonios y 15 Años</h3>
+              <p>Música en vivo con voz y guitarra para momentos especiales en matrimonios y fiestas o celebraciones de 15 años, adaptando el repertorio a la ocasión.</p>
+            </div>
+            <a href="#inscripcion" class="card-link" onclick="seleccionarServicio('Matrimonio')">
+              Consultar para matrimonio →
+            </a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-num">ENCUENTROS Y ESPIRITUALIDAD</span>
+              <h3>Grupos de Oración y Retiros</h3>
+              <p>Canto, oración cantada y acompañamiento musical para grupos de oración, retiros y espacios comunitarios que buscan recogimiento y participación.</p>
+            </div>
+            <a href="#inscripcion" class="card-link" onclick="seleccionarServicio('Grupo de oración / Retiro')">
+              Consultar para grupo de oración o retiro →
+            </a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-num">REPERTORIO Y CITA</span>
+              <h3>Acompañamiento a Medida</h3>
+              <p>Si tienes una fecha definida, un momento puntual dentro de una ceremonia o un repertorio en mente, lo conversamos directamente por WhatsApp.</p>
+            </div>
+            <a href="#inscripcion" class="card-link" onclick="seleccionarServicio('15 años')">
+              Consultar para 15 años u otro evento →
+            </a>
+          </article>
         </div>
       </div>
     </section>
@@ -775,58 +858,70 @@
             <a href="https://www.youtube.com/@rigolozada21" target="_blank" rel="noopener" class="btn btn-primary">
               Abrir canal de YouTube
             </a>
-            <a href="#disciplinas" class="btn btn-outline">
-              Ver áreas de clases
+            <a href="#inscripcion" class="btn btn-outline">
+              Ir al formulario de contacto
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Disciplinas -->
+    <!-- Disciplinas (Clases) -->
     <section id="disciplinas">
       <div class="container">
         <div class="section-head">
-          <span class="section-label">Formación · Nivel Básico</span>
-          <h2>Áreas en las que acompaño procesos</h2>
+          <span class="section-label">Clases · Nivel Básico</span>
+          <h2>Áreas de enseñanza musical</h2>
           <p>Para quienes desean dar sus primeros pasos o fortalecer ritmo, oído y bases —desde cero o con nociones previas—.</p>
         </div>
 
         <div class="grid-3">
           <article class="card">
-            <span class="card-num">01</span>
-            <h3>Guitarra</h3>
-            <p>Acústica y eléctrica: ritmo, acordes, arpegios, acompañamiento vocal, lectura y primeras escalas.</p>
+            <div>
+              <span class="card-num">01</span>
+              <h3>Guitarra</h3>
+              <p>Acústica y eléctrica: ritmo, acordes, arpegios, acompañamiento vocal, lectura y primeras escalas.</p>
+            </div>
           </article>
 
           <article class="card">
-            <span class="card-num">02</span>
-            <h3>Piano</h3>
-            <p>Coordinación de manos, lectura básica de cifrado y partitura, armonía, acompañamiento y repertorio práctico.</p>
+            <div>
+              <span class="card-num">02</span>
+              <h3>Piano</h3>
+              <p>Coordinación de manos, lectura básica de cifrado y partitura, armonía, acompañamiento y repertorio práctico.</p>
+            </div>
           </article>
 
           <article class="card">
-            <span class="card-num">03</span>
-            <h3>Canto</h3>
-            <p>Respiración, afinación, proyección, control de registro, expresión interpretativa y cuidado vocal.</p>
+            <div>
+              <span class="card-num">03</span>
+              <h3>Canto</h3>
+              <p>Respiración, afinación, proyección, control de registro, expresión interpretativa y cuidado vocal.</p>
+            </div>
           </article>
 
           <article class="card">
-            <span class="card-num">04</span>
-            <h3>Solfeo</h3>
-            <p>Lectura rítmica y melódica gradual, entonación y entrenamiento auditivo para ganar autonomía musical.</p>
+            <div>
+              <span class="card-num">04</span>
+              <h3>Solfeo</h3>
+              <p>Lectura rítmica y melódica gradual, entonación y entrenamiento auditivo para ganar autonomía musical.</p>
+            </div>
           </article>
 
           <article class="card">
-            <span class="card-num">05</span>
-            <h3>Teoría Musical</h3>
-            <p>Escalas, intervalos, acordes, tonalidades y armonía aplicada directamente a las canciones que estudias.</p>
+            <div>
+              <span class="card-num">05</span>
+              <h3>Teoría Musical</h3>
+              <p>Escalas, intervalos, acordes, tonalidades y armonía aplicada directamente a las canciones que estudias.</p>
+            </div>
           </article>
 
           <article class="card">
-            <span class="card-num">06</span>
-            <h3>Composición</h3>
-            <p>Creación de melodías, estructura de canciones, letras, armonización y desarrollo de tu propio estilo.</p>
+            <div>
+              <span class="card-num">06</span>
+              <h3>Composición</h3>
+              <p>Creación de melodías, estructura de canciones, letras, armonización y desarrollo de tu propio estilo.</p>
+            </div>
           </article>
         </div>
       </div>
@@ -836,9 +931,9 @@
     <section id="modalidades">
       <div class="container">
         <div class="section-head">
-          <span class="section-label">Dos Formatos Disponibles</span>
+          <span class="section-label">Clases · Dos Formatos Disponibles</span>
           <h2>Clases virtuales y presenciales</h2>
-          <p>Elige la modalidad que mejor se adapte a tu rutina para iniciar tu proceso musical.</p>
+          <p>Elige la modalidad que mejor se adapte a tu rutina si quieres iniciar clases.</p>
         </div>
 
         <div class="modes-grid">
@@ -881,13 +976,13 @@
       </div>
     </section>
 
-    <!-- Inscripción y Contacto -->
+    <!-- Contacto y Solicitudes -->
     <section id="inscripcion" style="border-bottom: none;">
       <div class="container">
         <div class="section-head">
-          <span class="section-label">Contacto y Clases</span>
+          <span class="section-label">Contacto Directo</span>
           <h2>Hablemos por WhatsApp</h2>
-          <p>Completa tus datos si quieres iniciar clases o consultar sobre mi música y disponibilidad.</p>
+          <p>Completa tus datos para consultar sobre misas, difuntos, matrimonios, 15 años, retiros/grupos de oración o clases de música.</p>
         </div>
 
         <div class="enroll-grid">
@@ -905,41 +1000,48 @@
 
             <div class="form-row">
               <div class="form-group">
-                <label for="modalidad">Modalidad de clase *</label>
-                <select id="modalidad" name="modalidad" required>
-                  <option value="Virtual">Clase Virtual (Online en vivo)</option>
-                  <option value="Presencial">Clase Presencial</option>
+                <label for="servicio">¿Qué deseas consultar o solicitar? *</label>
+                <select id="servicio" name="servicio" required>
+                  <option value="Clases de música">Clases de música (nivel básico)</option>
+                  <option value="Misa / Difuntos">Misa / Misa de difuntos</option>
+                  <option value="Matrimonio">Matrimonio</option>
+                  <option value="15 años">15 años</option>
+                  <option value="Grupo de oración / Retiro">Grupo de oración / Retiro</option>
+                  <option value="Otro / Consulta general">Otro / Consulta general</option>
                 </select>
               </div>
               <div class="form-group">
-                <label for="disciplina">Área o instrumento *</label>
-                <select id="disciplina" name="disciplina" required>
-                  <option value="Guitarra">Guitarra</option>
-                  <option value="Piano">Piano</option>
-                  <option value="Canto">Canto</option>
-                  <option value="Solfeo">Solfeo</option>
-                  <option value="Teoría Musical">Teoría Musical</option>
-                  <option value="Composición">Composición</option>
+                <label for="modalidad">Modalidad / Detalle de clase</label>
+                <select id="modalidad" name="modalidad">
+                  <option value="Virtual">Clase Virtual (Online en vivo)</option>
+                  <option value="Presencial">Clase Presencial</option>
+                  <option value="En vivo / Evento">Presentación / Celebración en vivo</option>
                 </select>
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
-                <label for="nivel">Nivel</label>
-                <select id="nivel" name="nivel">
-                  <option value="Básico (desde cero o con nociones previas)">Básico (desde cero o con nociones previas)</option>
+                <label for="disciplina">Área o instrumento (si es clase)</label>
+                <select id="disciplina" name="disciplina">
+                  <option value="Guitarra">Guitarra</option>
+                  <option value="Piano">Piano</option>
+                  <option value="Canto">Canto</option>
+                  <option value="Solfeo">Solfeo</option>
+                  <option value="Teoría Musical">Teoría Musical</option>
+                  <option value="Composición">Composición</option>
+                  <option value="No aplica (evento/canto)">No aplica (evento / canto)</option>
                 </select>
               </div>
               <div class="form-group">
-                <label for="disponibilidad">Disponibilidad o ubicación</label>
-                <input type="text" id="disponibilidad" name="disponibilidad" placeholder="Ej. Tardes entre semana / Sector o ciudad" />
+                <label for="disponibilidad">Fecha, horario o ubicación</label>
+                <input type="text" id="disponibilidad" name="disponibilidad" placeholder="Ej. Sábado / Sector o ciudad / Horario" />
               </div>
             </div>
 
             <div class="form-group">
-              <label for="mensaje">Mensaje o comentario adicional</label>
-              <textarea id="mensaje" name="mensaje" placeholder="Cuéntame qué te gustaría aprender, si ya tienes algo de ritmo o nociones, o qué quieres consultar..."></textarea>
+              <label for="mensaje">Detalles, objetivos o comentario adicional</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntame si es para una misa, difuntos, matrimonio, 15 años, retiro/grupo de oración o clases, y qué necesitas..."></textarea>
             </div>
 
             <div class="form-actions">
@@ -1003,11 +1105,7 @@
       linkWhatsappDirecto.href = 'https://wa.me/' + WHATSAPP_NUMERO;
     }
 
-    function seleccionarModalidad(valor) {
-      const select = document.getElementById('modalidad');
-      if (select) {
-        select.value = valor;
-      }
+    function irAFormularioConFoco() {
       const seccion = document.getElementById('inscripcion');
       if (seccion) {
         seccion.scrollIntoView({ behavior: 'smooth' });
@@ -1016,6 +1114,24 @@
       if (nombreInput) {
         setTimeout(() => nombreInput.focus(), 350);
       }
+    }
+
+    function seleccionarServicio(valorServicio) {
+      const selectServicio = document.getElementById('servicio');
+      const selectModalidad = document.getElementById('modalidad');
+      const selectDisciplina = document.getElementById('disciplina');
+      if (selectServicio) selectServicio.value = valorServicio;
+      if (selectModalidad) selectModalidad.value = 'En vivo / Evento';
+      if (selectDisciplina) selectDisciplina.value = 'No aplica (evento/canto)';
+      irAFormularioConFoco();
+    }
+
+    function seleccionarModalidad(valorModalidad) {
+      const selectServicio = document.getElementById('servicio');
+      const selectModalidad = document.getElementById('modalidad');
+      if (selectServicio) selectServicio.value = 'Clases de música';
+      if (selectModalidad) selectModalidad.value = valorModalidad;
+      irAFormularioConFoco();
     }
 
     function validarBasico() {
@@ -1031,9 +1147,9 @@
     function construirResumenInscripcion() {
       const nombre = document.getElementById('nombre').value.trim() || 'No especificado';
       const contacto = document.getElementById('correo-alumno').value.trim() || 'No especificado';
+      const servicio = document.getElementById('servicio').value;
       const modalidad = document.getElementById('modalidad').value;
       const disciplina = document.getElementById('disciplina').value;
-      const nivel = document.getElementById('nivel').value;
       const disponibilidad = document.getElementById('disponibilidad').value.trim() || 'No especificada';
       const mensaje = document.getElementById('mensaje').value.trim() || 'Sin comentarios adicionales';
 
@@ -1042,10 +1158,10 @@
         '',
         '• Nombre: ' + nombre,
         '• WhatsApp / Contacto: ' + contacto,
-        '• Modalidad de clase: ' + modalidad,
+        '• Motivo / Servicio: ' + servicio,
+        '• Modalidad / Tipo: ' + modalidad,
         '• Área / Instrumento: ' + disciplina,
-        '• Nivel: ' + nivel,
-        '• Disponibilidad / Ubicación: ' + disponibilidad,
+        '• Fecha / Horario / Ubicación: ' + disponibilidad,
         '• Mensaje: ' + mensaje
       ].join('\n');
     }
