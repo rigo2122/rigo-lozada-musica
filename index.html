@@ -1,267 +1,1222 @@
-<style>
-  #inscripcion {
-    padding: 3.5rem 0;
-  }
-
-  #inscripcion .enroll-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-    align-items: start;
-  }
-
-  #inscripcion .form-card {
-    background: #fff;
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    border-radius: 16px;
-    padding: 1.75rem;
-  }
-
-  #inscripcion .form-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1rem;
-    margin-bottom: 1rem;
-  }
-
-  #inscripcion .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    margin-bottom: 1rem;
-  }
-
-  #inscripcion .form-row .form-group {
-    margin-bottom: 0;
-  }
-
-  #inscripcion label {
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-
-  #inscripcion input,
-  #inscripcion select,
-  #inscripcion textarea {
-    width: 100%;
-    padding: 0.7rem 0.85rem;
-    border: 1px solid rgba(0, 0, 0, 0.16);
-    border-radius: 10px;
-    font: inherit;
-    background: #fff;
-    box-sizing: border-box;
-  }
-
-  #inscripcion textarea {
-    min-height: 95px;
-    resize: vertical;
-  }
-
-  #inscripcion .form-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1rem;
-  }
-
-  #inscripcion .btn-whatsapp-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    cursor: pointer;
-  }
-
-  #inscripcion .form-status {
-    margin-top: 0.85rem;
-    font-size: 0.92rem;
-    line-height: 1.45;
-  }
-
-  #inscripcion .contact-side {
-    background: #fff;
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    border-radius: 16px;
-    padding: 1.75rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-
-  #inscripcion .contact-item span {
-    display: block;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    opacity: 0.7;
-    margin-bottom: 0.2rem;
-  }
-
-  #inscripcion .contact-item a {
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  #inscripcion .clases-rapidas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-bottom: 1.75rem;
-  }
-</style>
-
-<!-- Contratación e Inscripción -->
-<section id="inscripcion" style="border-bottom: none;">
-  <div class="container">
-    <div class="section-head">
-      <span class="section-label">Contratación y Clases</span>
-      <h2>Cotiza tu fecha o inscríbete por WhatsApp</h2>
-      <p>Completa tus datos y envía tu solicitud directamente por <strong>WhatsApp</strong>, o escríbeme por mis canales directos.</p>
-    </div>
-
-    <div class="clases-rapidas">
-      <a href="https://wa.me/573003349424" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-whatsapp-link btn-inscribir-modalidad" data-modalidad="Clase Virtual (Online en vivo)">
-        Inscribirme a clase virtual
-      </a>
-      <a href="https://wa.me/573003349424" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-whatsapp-link btn-inscribir-modalidad" data-modalidad="Clase Presencial">
-        Inscribirme a clase presencial
-      </a>
-    </div>
-
-    <div class="enroll-grid">
-      <form class="form-card" id="form-inscripcion" onsubmit="return false;">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="nombre">Nombre completo *</label>
-            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre y apellido" required />
-          </div>
-          <div class="form-group">
-            <label for="correo-alumno">Tu teléfono o contacto *</label>
-            <input type="text" id="correo-alumno" name="correo-alumno" placeholder="Tu número de WhatsApp" required />
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="servicio">Servicio o motivo *</label>
-            <select id="servicio" name="servicio" required>
-              <option value="Misa / Misa de difuntos">Misa / Misa de difuntos</option>
-              <option value="Matrimonio">Matrimonio</option>
-              <option value="15 años">15 años</option>
-              <option value="Grupo de oración / Retiro">Grupo de oración / Retiro</option>
-              <option value="Clases de música (nivel básico)">Clases de música (nivel básico)</option>
-              <option value="Otro / Consulta general">Otro / Consulta general</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="modalidad">Modalidad / Tipo</label>
-            <select id="modalidad" name="modalidad">
-              <option value="Presentación / Celebración en vivo">Presentación / Celebración en vivo</option>
-              <option value="Clase Virtual (Online en vivo)">Clase Virtual (Online en vivo)</option>
-              <option value="Clase Presencial">Clase Presencial</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="disciplina">Área o instrumento (si es clase)</label>
-            <select id="disciplina" name="disciplina">
-              <option value="No aplica (evento / canto)">No aplica (evento / canto)</option>
-              <option value="Guitarra">Guitarra</option>
-              <option value="Piano">Piano</option>
-              <option value="Canto">Canto</option>
-              <option value="Solfeo">Solfeo</option>
-              <option value="Teoría Musical">Teoría Musical</option>
-              <option value="Composición">Composición</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="disponibilidad">Fecha, horario o ubicación</label>
-            <input type="text" id="disponibilidad" name="disponibilidad" placeholder="Ej. Sábado / Ciudad / Horario" />
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="mensaje">Detalles de la celebración o de las clases</label>
-          <textarea id="mensaje" name="mensaje" placeholder="Cuéntame fecha, lugar o tipo de ceremonia, o qué te gustaría aprender..."></textarea>
-        </div>
-
-        <div class="form-actions">
-          <a id="btn-whatsapp" href="https://wa.me/573003349424" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-whatsapp-link">
-            Enviar por WhatsApp
-          </a>
-          <button type="button" id="btn-copiar" class="btn btn-outline" style="cursor: pointer;">
-            Copiar resumen
-          </button>
-        </div>
-
-        <div class="form-status" id="form-status" aria-live="polite"></div>
-      </form>
-
-      <aside class="contact-side">
-        <div>
-          <span class="section-label">Canales Directos</span>
-          <h3>Contacto con Rigo Lozada</h3>
-          <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 0.35rem;">Escríbeme directo por WhatsApp o sígueme en mis redes oficiales.</p>
-        </div>
-
-        <div class="contact-item">
-          <span>WhatsApp</span>
-          <a href="https://wa.me/573003349424?text=Hola%20Rigo%2C%20quiero%20informaci%C3%B3n%20sobre%20tus%20servicios%20musicales%20o%20clases." target="_blank" rel="noopener noreferrer" style="font-size: 1.05rem;">+57 3003349424</a>
-        </div>
-
-        <div class="contact-item">
-          <span>Instagram</span>
-          <a href="https://instagram.com/rigolozada21" target="_blank" rel="noopener noreferrer">@rigolozada21</a>
-        </div>
-
-        <div class="contact-item">
-          <span>Facebook</span>
-          <a href="https://facebook.com/rigolozada21" target="_blank" rel="noopener noreferrer">facebook.com/rigolozada21</a>
-        </div>
-
-        <div class="contact-item">
-          <span>Canal de YouTube</span>
-          <a href="https://www.youtube.com/@rigolozada21" target="_blank" rel="noopener noreferrer">youtube.com/@rigolozada21</a>
-        </div>
-
-        <div class="contact-item">
-          <span>Correo electrónico</span>
-          <a href="mailto:rigolozada31@gmail.com">rigolozada31@gmail.com</a>
-        </div>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<script>
-  (function () {
-    const WHATSAPP_NUMERO = '573003349424';
-    const formEl = document.getElementById('form-inscripcion');
-    const btnWhatsapp = document.getElementById('btn-whatsapp');
-    const btnCopiar = document.getElementById('btn-copiar');
-    const statusEl = document.getElementById('form-status');
-    const botonesModalidad = document.querySelectorAll('.btn-inscribir-modalidad');
-
-    function obtenerValor(id, porDefecto) {
-      const el = document.getElementById(id);
-      if (!el) return porDefecto;
-      const val = (el.value || '').trim();
-      return val || porDefecto;
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rigo Lozada | Cantautor, Música en Vivo y Clases</title>
+  <meta name="description" content="Escucha mi música, contrata canto en vivo para misas, misas de difuntos, matrimonios, 15 años, grupos de oración y retiros, o inscríbete a clases de música de nivel básico con Rigo Lozada (@rigolozada21)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --bg-elevated: #FFFFFF;
+      --bg-card: #F2ECE1;
+      --bg-input: #FAF7F2;
+      --border: #E3D9C8;
+      --border-strong: #CBBBA2;
+      --text: #231F1C;
+      --text-muted: #5C534A;
+      --text-dim: #857A6F;
+      --accent: #C86428;
+      --accent-hover: #A94F1A;
+      --accent-soft: #F7EAE0;
+      --on-accent: #FFFFFF;
+      --radius: 14px;
+      --max-width: 1120px;
     }
 
-    function construirResumen() {
-      const nombre = obtenerValor('nombre', 'No especificado');
-      const contacto = obtenerValor('correo-alumno', 'No especificado');
-      const servicio = obtenerValor('servicio', 'No especificado');
-      const modalidad = obtenerValor('modalidad', 'No especificada');
-      const disciplina = obtenerValor('disciplina', 'No aplica');
-      const disponibilidad = obtenerValor('disponibilidad', 'No especificada');
-      const mensaje = obtenerValor('mensaje', 'Sin comentarios adicionales');
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.22s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 64px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 82% 18%, rgba(200, 100, 40, 0.09), transparent 48%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+      padding: 6px 14px;
+      border: 1px solid #E8C7B0;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.65rem, 5vw, 4.25rem);
+      line-height: 1.05;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-inspiration {
+      font-size: 1.04rem;
+      color: var(--text);
+      background: var(--bg-card);
+      border-left: 3px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin-bottom: 18px;
+      max-width: 58ch;
+    }
+
+    .hero-desc {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      max-width: 58ch;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .meta-item span {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    /* Frame Foto */
+    .photo-frame {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      aspect-ratio: 4 / 5;
+      box-shadow: 0 20px 44px rgba(58, 38, 20, 0.12);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.6s ease;
+      display: block;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.02);
+    }
+
+    .photo-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 18px 20px;
+      background: linear-gradient(to top, rgba(35, 31, 28, 0.82), transparent);
+      font-size: 0.82rem;
+      color: #FAF7F2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:nth-of-type(even) {
+      background: #F4EFE6;
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 42px;
+    }
+
+    .section-label {
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-hover);
+      margin-bottom: 8px;
+      display: block;
+      font-weight: 600;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 3.6vw, 2.95rem);
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(58, 38, 20, 0.07);
+    }
+
+    .card-num {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: block;
+      font-weight: 600;
+    }
+
+    .card h3 {
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .card-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-hover);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Reproductor de Música */
+    .track-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 8px 20px rgba(58, 38, 20, 0.04);
+    }
+
+    .track-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .track-meta {
+      font-size: 0.84rem;
+      color: var(--text-dim);
+    }
+
+    audio {
+      width: 100%;
+      height: 40px;
+      margin-top: 4px;
+    }
+
+    /* Modalidades */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .mode-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(58, 38, 20, 0.05);
+    }
+
+    .mode-tag {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+      border: 1px solid #E8C7B0;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+
+    .mode-card h3 {
+      font-size: 1.85rem;
+      margin-bottom: 12px;
+    }
+
+    .mode-list {
+      list-style: none;
+      margin: 18px 0 26px;
+      display: grid;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .mode-list li::before {
+      content: "• ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Trayectoria */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .story-photo {
+      aspect-ratio: 1 / 1;
+      max-height: 360px;
+      width: 100%;
+    }
+
+    .story-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 12% 28%;
+      transform: scale(1.22);
+      transform-origin: 12% 28%;
+    }
+
+    .story-photo:hover img {
+      transform: scale(1.25);
+      transform-origin: 12% 28%;
+    }
+
+    .story-points {
+      display: grid;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .point {
+      padding: 18px 20px;
+      border-left: 3px solid var(--accent);
+      background: var(--bg-elevated);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .point strong {
+      display: block;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .point span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* YouTube Banner */
+    .yt-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 12px 28px rgba(58, 38, 20, 0.06);
+      margin-top: 28px;
+    }
+
+    .yt-box h3 {
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+
+    .yt-box p {
+      color: var(--text-muted);
+      max-width: 54ch;
+    }
+
+    /* Inscripción y Contacto */
+    .enroll-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .form-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 12px 28px rgba(58, 38, 20, 0.06);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .form-row .form-group {
+      margin-bottom: 0;
+    }
+
+    label {
+      font-size: 0.84rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.93rem;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      background: var(--bg-elevated);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .form-status {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--accent-hover);
+      font-weight: 500;
+      min-height: 22px;
+    }
+
+    .contact-side {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      display: grid;
+      gap: 20px;
+      box-shadow: 0 10px 24px rgba(58, 38, 20, 0.05);
+    }
+
+    .contact-side h3 {
+      font-size: 1.85rem;
+      margin-bottom: 6px;
+    }
+
+    .contact-item {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-item span {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+
+    .contact-item a, .contact-item p {
+      font-size: 0.95rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .contact-item a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    footer {
+      padding: 34px 0 46px;
+      color: var(--text-dim);
+      font-size: 0.86rem;
+      background: var(--bg);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .story-grid,
+      .yt-box,
+      .enroll-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-photo {
+        max-height: 300px;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .grid-3,
+      .grid-2,
+      .modes-grid,
+      .hero-meta,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .form-card,
+      .contact-side,
+      .yt-box {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#inicio" class="brand">
+        <span class="brand-title">Rigo Lozada</span>
+        <span class="brand-sub">Cantautor · Música en Vivo y Clases</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#musica">Música</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#disciplinas">Clases</a>
+        <a href="#inscripcion">Contratar</a>
+      </nav>
+      <a href="#inscripcion" class="btn btn-primary">Contratar o inscribirme</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Cantautor · Música en Vivo y Clases</span>
+          <h1>Música en vivo y formación con <em>calidez</em> y experiencia real.</h1>
+          <p class="hero-inspiration">
+            Escucha mis canciones aquí mismo, cotiza música en vivo para misas, misas de difuntos, matrimonios, 15 años, grupos de oración y retiros, o inscríbete a clases de nivel básico desde cero o con nociones previas.
+          </p>
+          <p class="hero-desc">
+            Soy <strong>Rigo Lozada</strong>, cantautor católico, ministro de canto litúrgico de la Arquidiócesis de Medellín, compositor y músico, con <strong>16 años</strong> tocando guitarra, cantando y creando canciones (desde los 20 años). Cuento con cinco producciones publicadas en YouTube —con muchas más en camino—, formación en la UNET (tres años), la Escuela de Música Miguel Ángel Espinel (un año), clases personalizadas y guitarra en Datemúsica, y tres años dando clases particulares.
+          </p>
+          <div class="hero-actions">
+            <a href="#musica" class="btn btn-primary">
+              Escuchar mi música
+            </a>
+            <a href="#inscripcion" class="btn btn-outline">
+              Cotizar fecha o inscribirme
+            </a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <strong>16 Años</strong>
+              <span>Guitarra, voz y composición</span>
+            </div>
+            <div class="meta-item">
+              <strong>Eventos y Misas</strong>
+              <span>Disponibilidad por fecha</span>
+            </div>
+            <div class="meta-item">
+              <strong>Nivel Básico</strong>
+              <span>Virtual & Presencial</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-frame">
+          <img
+            id="foto-hero"
+            src="rigo1.jpg"
+            alt="Rigo Lozada tocando guitarra acústica"
+          />
+          <div class="photo-caption">
+            <span>Interpretación & Voz</span>
+            <span>@rigolozada21</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Música en la Web -->
+    <section id="musica">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Audio en la Página</span>
+          <h2>Escucha mi música aquí mismo</h2>
+          <p>Reproduce tus temas directamente desde esta página sin salir del sitio. Sube tus archivos MP3 (por ejemplo <code>cancion1.mp3</code> y <code>cancion2.mp3</code>) a la misma carpeta de GitHub y ajusta el título de cada tema.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="track-card">
+            <div class="track-title">Canción 1 — Título por definir</div>
+            <div class="track-meta">Rigo Lozada · Voz y guitarra</div>
+            <audio controls preload="metadata">
+              <source src="cancion1.mp3" type="audio/mpeg" />
+              Tu navegador no soporta la reproducción de audio.
+            </audio>
+          </article>
+
+          <article class="track-card">
+            <div class="track-title">Canción 2 — Título por definir</div>
+            <div class="track-meta">Rigo Lozada · Producción original</div>
+            <audio controls preload="metadata">
+              <source src="cancion2.mp3" type="audio/mpeg" />
+              Tu navegador no soporta la reproducción de audio.
+            </audio>
+          </article>
+        </div>
+
+        <div class="yt-box">
+          <div>
+            <span class="section-label">Canal Oficial · YouTube</span>
+            <h3>Más canciones y producciones en @rigolozada21</h3>
+            <p>También puedes visitar mi canal oficial de YouTube para ver el catálogo completo, videos y próximos estrenos.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <a href="https://www.youtube.com/@rigolozada21" target="_blank" rel="noopener" class="btn btn-primary">
+              Abrir canal de YouTube
+            </a>
+            <a href="#inscripcion" class="btn btn-outline">
+              Consultar disponibilidad
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios Musicales y Clases -->
+    <section id="servicios">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Servicios Musicales y Clases</span>
+          <h2>Canto en vivo y celebraciones</h2>
+          <p>Repertorio, cercanía y acompañamiento musical adaptado a cada momento y celebración.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div>
+              <span class="card-num">LITURGIA Y ACOMPAÑAMIENTO</span>
+              <h3>Misas y Misas de Difuntos</h3>
+              <p>Canto litúrgico y acompañamiento musical acorde a la celebración, incluyendo misas de difuntos con un clima sereno, respetuoso y de consuelo.</p>
+            </div>
+            <a href="#inscripcion" class="card-link" onclick="seleccionarServicio('Misa / Difuntos')">
+              Cotizar misa o misa de difuntos →
+            </a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-num">CELEBRACIONES ESPECIALES</span>
+              <h3>Matrimonios y 15 Años</h3>
+              <p>Voz y guitarra en vivo para momentos clave en matrimonios y celebraciones de 15 años, cuidando la emoción y el sentido de cada instante.</p>
+            </div>
+            <a href="#inscripcion" class="card-link" onclick="seleccionarServicio('Matrimonio')">
+              Cotizar matrimonio →
+            </a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-num">ENCUENTROS COMUNITARIOS</span>
+              <h3>Grupos de Oración y Retiros</h3>
+              <p>Canto, oración cantada y acompañamiento musical para retiros, encuentros parroquiales y grupos de oración que buscan recogimiento y participación.</p>
+            </div>
+            <a href="#inscripcion" class="card-link" onclick="seleccionarServicio('Grupo de oración / Retiro')">
+              Cotizar para grupo de oración o retiro →
+            </a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-num">MOMENTOS A MEDIDA</span>
+              <h3>15 Años y Otras Celebraciones</h3>
+              <p>Si buscas música en vivo para 15 años, aniversarios o encuentros especiales, revisamos fecha, lugar y repertorio directamente por WhatsApp.</p>
+            </div>
+            <a href="#inscripcion" class="card-link" onclick="seleccionarServicio('15 años')">
+              Cotizar 15 años u otra fecha →
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trayectoria -->
+    <section id="trayectoria">
+      <div class="container story-grid">
+        <div class="photo-frame story-photo">
+          <img
+            id="foto-trayectoria"
+            src="rigo2.jpg"
+            alt="Rigo Lozada en sesión de grabación con guitarra acústica y audífonos"
+          />
+          <div class="photo-caption">
+            <span>Sesión de Estudio</span>
+            <span>Cantautor & Compositor</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="section-label">Trayectoria y Respaldo</span>
+          <h2>Experiencia artística, servicio y formación</h2>
+          <p style="color: var(--text-muted); margin-top: 14px;">
+            Respaldo cada presentación y cada clase con 16 años tocando guitarra, cantando y creando canciones, mi servicio como ministro de canto litúrgico de la Arquidiócesis de Medellín, mi paso por la UNET, la Escuela Miguel Ángel Espinel, clases personalizadas y la academia Datemúsica, y tres años dando clases particulares.
+          </p>
+
+          <div class="story-points">
+            <div class="point">
+              <strong>Composición y producciones en YouTube</strong>
+              <span>Cinco producciones publicadas en @rigolozada21 —con muchas más en camino— y composiciones propias con identidad.</span>
+            </div>
+            <div class="point">
+              <strong>Canto con criterio y sensibilidad</strong>
+              <span>Experiencia en celebraciones litúrgicas, momentos familiares y encuentros de oración o retiro.</span>
+            </div>
+            <div class="point">
+              <strong>Clases de nivel básico</strong>
+              <span>Acompañamiento paso a paso desde cero o con nociones de ritmo y oído para construir bases firmes.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Disciplinas (Clases) -->
+    <section id="disciplinas">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Clases · Nivel Básico</span>
+          <h2>Áreas de enseñanza musical</h2>
+          <p>Para quienes desean empezar desde cero o fortalecer ritmo, oído y bases musicales —con o sin experiencia previa—.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <span class="card-num">01</span>
+              <h3>Guitarra</h3>
+              <p>Acústica y eléctrica: ritmo, acordes, arpegios, acompañamiento vocal, lectura y primeras escalas.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-num">02</span>
+              <h3>Piano</h3>
+              <p>Coordinación de manos, lectura básica de cifrado y partitura, armonía, acompañamiento y repertorio práctico.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-num">03</span>
+              <h3>Canto</h3>
+              <p>Respiración, afinación, proyección, control de registro, expresión interpretativa y cuidado vocal.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-num">04</span>
+              <h3>Solfeo</h3>
+              <p>Lectura rítmica y melódica gradual, entonación y entrenamiento auditivo para ganar autonomía musical.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-num">05</span>
+              <h3>Teoría Musical</h3>
+              <p>Escalas, intervalos, acordes, tonalidades y armonía aplicada directamente a las canciones que estudias.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-num">06</span>
+              <h3>Composición</h3>
+              <p>Creación de melodías, estructura de canciones, letras, armonización y desarrollo de tu propio estilo.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modalidades -->
+    <section id="modalidades">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Clases · Dos Formatos Disponibles</span>
+          <h2>Clases virtuales y presenciales</h2>
+          <p>Elige la modalidad que mejor se adapte a tu rutina si quieres iniciar clases.</p>
+        </div>
+
+        <div class="modes-grid">
+          <div class="mode-card">
+            <div>
+              <span class="mode-tag">Modalidad Virtual</span>
+              <h3>Clases Online en Vivo</h3>
+              <p style="color: var(--text-muted);">Estudia desde cualquier lugar con guía directa, retroalimentación en tiempo real y recursos digitales.</p>
+              <ul class="mode-list">
+                <li>Sesiones personalizadas por videollamada</li>
+                <li>Material de apoyo, guías y ejercicios semanales</li>
+                <li>Horarios flexibles adaptados a tu agenda</li>
+              </ul>
+            </div>
+            <div>
+              <button type="button" class="btn btn-primary" onclick="seleccionarModalidad('Virtual')">
+                Inscribirme a clase virtual
+              </button>
+            </div>
+          </div>
+
+          <div class="mode-card">
+            <div>
+              <span class="mode-tag">Modalidad Presencial</span>
+              <h3>Clases Presenciales</h3>
+              <p style="color: var(--text-muted);">Trabajo cercano y directo en postura, sonido, dinámica y ejecución instrumental o vocal.</p>
+              <ul class="mode-list">
+                <li>Acompañamiento presencial paso a paso</li>
+                <li>Corrección inmediata de postura y técnica</li>
+                <li>Plan personalizado adaptado a tu punto de partida</li>
+              </ul>
+            </div>
+            <div>
+              <button type="button" class="btn btn-outline" onclick="seleccionarModalidad('Presencial')">
+                Inscribirme a clase presencial
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contratación e Inscripción -->
+    <section id="inscripcion" style="border-bottom: none;">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Contratación y Clases</span>
+          <h2>Cotiza tu fecha o inscríbete por WhatsApp</h2>
+          <p>Completa tus datos y envía tu solicitud directamente por <strong>WhatsApp</strong>.</p>
+        </div>
+
+        <div class="enroll-grid">
+          <form class="form-card" id="form-inscripcion">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Nombre completo *</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre y apellido" required />
+              </div>
+              <div class="form-group">
+                <label for="correo-alumno">Tu teléfono o contacto *</label>
+                <input type="text" id="correo-alumno" name="correo-alumno" placeholder="Tu número de WhatsApp" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="servicio">Servicio o motivo *</label>
+                <select id="servicio" name="servicio" required>
+                  <option value="Misa / Difuntos">Misa / Misa de difuntos</option>
+                  <option value="Matrimonio">Matrimonio</option>
+                  <option value="15 años">15 años</option>
+                  <option value="Grupo de oración / Retiro">Grupo de oración / Retiro</option>
+                  <option value="Clases de música">Clases de música (nivel básico)</option>
+                  <option value="Otro / Consulta general">Otro / Consulta general</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="modalidad">Modalidad / Tipo</label>
+                <select id="modalidad" name="modalidad">
+                  <option value="En vivo / Evento">Presentación / Celebración en vivo</option>
+                  <option value="Virtual">Clase Virtual (Online en vivo)</option>
+                  <option value="Presencial">Clase Presencial</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="disciplina">Área o instrumento (si es clase)</label>
+                <select id="disciplina" name="disciplina">
+                  <option value="No aplica (evento/canto)">No aplica (evento / canto)</option>
+                  <option value="Guitarra">Guitarra</option>
+                  <option value="Piano">Piano</option>
+                  <option value="Canto">Canto</option>
+                  <option value="Solfeo">Solfeo</option>
+                  <option value="Teoría Musical">Teoría Musical</option>
+                  <option value="Composición">Composición</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="disponibilidad">Fecha, horario o ubicación</label>
+                <input type="text" id="disponibilidad" name="disponibilidad" placeholder="Ej. Sábado / Sector o ciudad / Horario" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="mensaje">Detalles de la celebración o de las clases</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntame fecha, lugar o tipo de ceremonia, o qué te gustaría aprender si es para clases..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" id="btn-whatsapp" class="btn btn-primary">
+                Enviar por WhatsApp
+              </button>
+              <button type="button" id="btn-copiar" class="btn btn-outline">
+                Copiar resumen
+              </button>
+            </div>
+
+            <div class="form-status" id="form-status" aria-live="polite"></div>
+          </form>
+
+          <aside class="contact-side">
+            <div>
+              <span class="section-label">Canales Directos</span>
+              <h3>Contacto con Rigo Lozada</h3>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">Escríbeme por WhatsApp o sígueme en mis canales oficiales.</p>
+            </div>
+
+            <div class="contact-item">
+              <span>WhatsApp</span>
+              <a id="enlace-whatsapp-directo" href="https://wa.me/573003349424" target="_blank" rel="noopener">+57 300 334 9424</a>
+            </div>
+
+            <div class="contact-item">
+              <span>Instagram</span>
+              <a href="https://instagram.com/rigolozada21" target="_blank" rel="noopener">@rigolozada21</a>
+            </div>
+
+            <div class="contact-item">
+              <span>Canal de YouTube</span>
+              <a href="https://www.youtube.com/@rigolozada21" target="_blank" rel="noopener">youtube.com/@rigolozada21</a>
+            </div>
+
+            <div class="contact-item">
+              <span>Correo electrónico</span>
+              <a href="mailto:rigolozada31@gmail.com">rigolozada31@gmail.com</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Rigo Lozada · Cantautor, Música en Vivo y Clases · rigolozada31@gmail.com</span>
+      <span>@rigolozada21</span>
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMERO = '573003349424';
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const linkWhatsappDirecto = document.getElementById('enlace-whatsapp-directo');
+    if (linkWhatsappDirecto) {
+      linkWhatsappDirecto.href = 'https://wa.me/' + WHATSAPP_NUMERO;
+    }
+
+    function irAFormularioConFoco() {
+      const seccion = document.getElementById('inscripcion');
+      if (seccion) {
+        seccion.scrollIntoView({ behavior: 'smooth' });
+      }
+      const nombreInput = document.getElementById('nombre');
+      if (nombreInput) {
+        setTimeout(() => nombreInput.focus(), 350);
+      }
+    }
+
+    function seleccionarServicio(valorServicio) {
+      const selectServicio = document.getElementById('servicio');
+      const selectModalidad = document.getElementById('modalidad');
+      const selectDisciplina = document.getElementById('disciplina');
+      if (selectServicio) selectServicio.value = valorServicio;
+      if (selectModalidad) selectModalidad.value = 'En vivo / Evento';
+      if (selectDisciplina) selectDisciplina.value = 'No aplica (evento/canto)';
+      irAFormularioConFoco();
+    }
+
+    function seleccionarModalidad(valorModalidad) {
+      const selectServicio = document.getElementById('servicio');
+      const selectModalidad = document.getElementById('modalidad');
+      const selectDisciplina = document.getElementById('disciplina');
+      if (selectServicio) selectServicio.value = 'Clases de música';
+      if (selectModalidad) selectModalidad.value = valorModalidad;
+      if (selectDisciplina && selectDisciplina.value === 'No aplica (evento/canto)') {
+        selectDisciplina.value = 'Guitarra';
+      }
+      irAFormularioConFoco();
+    }
+
+    function validarBasico() {
+      const nombre = document.getElementById('nombre').value.trim();
+      const contacto = document.getElementById('correo-alumno').value.trim();
+      if (!nombre || !contacto) {
+        document.getElementById('form-status').textContent = 'Por favor completa al menos tu nombre y tu número de WhatsApp antes de enviar.';
+        return false;
+      }
+      return true;
+    }
+
+    function construirResumenInscripcion() {
+      const nombre = document.getElementById('nombre').value.trim() || 'No especificado';
+      const contacto = document.getElementById('correo-alumno').value.trim() || 'No especificado';
+      const servicio = document.getElementById('servicio').value;
+      const modalidad = document.getElementById('modalidad').value;
+      const disciplina = document.getElementById('disciplina').value;
+      const disponibilidad = document.getElementById('disponibilidad').value.trim() || 'No especificada';
+      const mensaje = document.getElementById('mensaje').value.trim() || 'Sin comentarios adicionales';
 
       return [
-        'Hola Rigo, quiero consultar / contratar / inscribirme contigo:',
+        'Hola Rigo, quiero consultar / contratar contigo:',
         '',
         '• Nombre: ' + nombre,
         '• WhatsApp / Contacto: ' + contacto,
@@ -273,87 +1228,40 @@
       ].join('\n');
     }
 
-    function generarUrlWhatsApp(textoPersonalizado) {
-      const texto = textoPersonalizado || construirResumen();
-      return 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(texto);
+    function copiarTexto(texto) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(texto).then(() => true).catch(() => false);
+      }
+      return Promise.resolve(false);
     }
 
-    function sincronizarEnlacePrincipal() {
-      if (!btnWhatsapp) return;
-      btnWhatsapp.setAttribute('href', generarUrlWhatsApp());
-    }
+    const form = document.getElementById('form-inscripcion');
+    const statusEl = document.getElementById('form-status');
 
-    if (formEl) {
-      formEl.addEventListener('input', sincronizarEnlacePrincipal);
-      formEl.addEventListener('change', sincronizarEnlacePrincipal);
-    }
-    sincronizarEnlacePrincipal();
-
-    if (btnWhatsapp) {
-      btnWhatsapp.addEventListener('click', function (e) {
-        const nombre = obtenerValor('nombre', '');
-        const contacto = obtenerValor('correo-alumno', '');
-        sincronizarEnlacePrincipal();
-
-        if (!nombre || !contacto) {
-          e.preventDefault();
-          if (statusEl) {
-            statusEl.textContent = 'Por favor escribe tu nombre y tu número de contacto antes de enviar.';
-          }
-          return;
-        }
-
-        if (statusEl) {
-          statusEl.textContent = 'Abriendo WhatsApp con tu solicitud...';
-        }
-      });
-    }
-
-    botonesModalidad.forEach(function (boton) {
-      boton.addEventListener('click', function () {
-        const modalidadElegida = boton.getAttribute('data-modalidad') || 'Clase';
-        const selectServicio = document.getElementById('servicio');
-        const selectModalidad = document.getElementById('modalidad');
-
-        if (selectServicio) {
-          selectServicio.value = 'Clases de música (nivel básico)';
-        }
-        if (selectModalidad) {
-          selectModalidad.value = modalidadElegida;
-        }
-
-        const mensajeRapido = [
-          'Hola Rigo, me interesa inscribirme a clases de música (nivel básico).',
-          '',
-          '• Modalidad elegida: ' + modalidadElegida,
-          '• Nombre: ' + obtenerValor('nombre', 'Por confirmar'),
-          '• WhatsApp / Contacto: ' + obtenerValor('correo-alumno', 'Por confirmar'),
-          '• Área / Instrumento: ' + obtenerValor('disciplina', 'Por definir'),
-          '• Horario / Ubicación: ' + obtenerValor('disponibilidad', 'Por coordinar')
-        ].join('\n');
-
-        boton.setAttribute('href', generarUrlWhatsApp(mensajeRapido));
-        sincronizarEnlacePrincipal();
-      });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!validarBasico()) return;
+      document.getElementById('btn-whatsapp').click();
     });
 
-    if (btnCopiar) {
-      btnCopiar.addEventListener('click', function () {
-        const texto = construirResumen();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(texto).then(function () {
-            if (statusEl) {
-              statusEl.textContent = 'Resumen copiado al portapapeles.';
-            }
-          }).catch(function () {
-            if (statusEl) {
-              statusEl.textContent = texto;
-            }
-          });
-        } else if (statusEl) {
-          statusEl.textContent = texto;
+    document.getElementById('btn-whatsapp').addEventListener('click', function () {
+      if (!validarBasico()) return;
+      const texto = construirResumenInscripcion();
+      const url = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(texto);
+      statusEl.textContent = 'Abriendo WhatsApp con tu solicitud lista para enviar...';
+      window.open(url, '_blank', 'noopener');
+    });
+
+    document.getElementById('btn-copiar').addEventListener('click', function () {
+      const texto = construirResumenInscripcion();
+      copiarTexto(texto).then((copiado) => {
+        if (copiado) {
+          statusEl.textContent = 'Resumen copiado al portapapeles.';
+        } else {
+          statusEl.textContent = 'Copia este texto: ' + texto.replace(/\n/g, ' | ');
         }
       });
-    }
-  })();
-</script>
+    });
+  </script>
+</body>
+</html>
